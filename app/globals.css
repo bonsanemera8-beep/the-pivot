@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 9 9 11;
+  --foreground: 250 250 250;
+  --card: 17 17 19;
+  --border: 39 39 42;
+  --muted: 24 24 27;
+  --muted-foreground: 161 161 170;
+  --accent: 245 158 11;
+  --accent-foreground: 17 17 19;
+  --success: 22 101 52;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background-color: rgb(var(--background));
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+::selection {
+  background-color: rgba(245, 158, 11, 0.28);
+}
