@@ -41,12 +41,12 @@ export default function DashboardPage() {
   }, []);
 
   const countdownDays = useMemo(
-    () => Math.max(0, daysUntil(data?.onboarding.quitDate)),
+    () => Math.max(0, daysUntil(data?.onboarding.quitDate, now)),
     [data?.onboarding.quitDate, now],
   );
 
   const exitProgress = useMemo(
-    () => exitProgressPercent(data?.onboarding.quitDate, data?.createdAt),
+    () => exitProgressPercent(data?.onboarding.quitDate, data?.createdAt, now),
     [data?.createdAt, data?.onboarding.quitDate, now],
   );
 

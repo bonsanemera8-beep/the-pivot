@@ -13,7 +13,7 @@ export function formatFullDate(dateString?: string) {
   }).format(date);
 }
 
-export function daysUntil(dateString?: string) {
+export function daysUntil(dateString?: string, fromDate: Date = new Date()) {
   if (!dateString) {
     return 0;
   }
@@ -22,8 +22,7 @@ export function daysUntil(dateString?: string) {
     return 0;
   }
 
-  const today = new Date();
-  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const startOfToday = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
   const startOfTarget = new Date(
     target.getFullYear(),
     target.getMonth(),
@@ -33,13 +32,17 @@ export function daysUntil(dateString?: string) {
   return Math.ceil(diff / 86400000);
 }
 
-export function exitProgressPercent(dateString?: string, createdAt?: string) {
+export function exitProgressPercent(
+  dateString?: string,
+  createdAt?: string,
+  nowDate: Date = new Date(),
+) {
   if (!dateString || !createdAt) {
     return 0;
   }
   const start = new Date(createdAt);
   const target = new Date(dateString);
-  const now = new Date();
+  const now = nowDate;
 
   if (
     Number.isNaN(start.getTime()) ||
